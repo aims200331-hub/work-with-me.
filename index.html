@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Client onboarding form for social media management">
+<title>Work With Me | Client Onboarding</title>
+<style>
+  :root {
+    --bg: #faf7f5; --surface: #ffffff; --text: #2b2320; --muted: #7a6e68;
+    --accent: #c2567a; --accent-soft: #f7e3ea; --border: #e8dfda;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1517; --surface: #241e21; --text: #f3ecea; --muted: #a89c97;
+      --accent: #e07b9c; --accent-soft: #3a2a31; --border: #3a3033;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5; min-height: 100vh;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  header h1 { font-size: 1.75rem; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0 0 24px; }
+  form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  fieldset { border: none; padding: 0; margin: 0 0 24px; }
+  legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; color: var(--accent); }
+  label { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; }
+  .hint { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; margin-bottom: 14px; font: inherit;
+    color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 14px; }
+  .checks label { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 0; }
+  .checks input { width: auto; margin: 0; }
+  button {
+    width: 100%; padding: 14px; font: inherit; font-weight: 700; color: #fff;
+    background: var(--accent); border: none; border-radius: 12px; cursor: pointer;
+  }
+  button:hover { opacity: 0.92; }
+  .note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .error { color: #c0392b; font-size: 0.9rem; display: none; margin-bottom: 12px; }
+  @media (max-width: 480px) { .checks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Let's see if we're a good fit</h1>
+    <p>Social media management for coaches, consultants, and personal brands. Answer these questions honestly. It takes about 5 minutes. I review every form personally and reply within 48 hours.</p>
+  </header>
+
+  <form id="onboard" novalidate>
+    <fieldset>
+      <legend>1. About you</legend>
+      <label for="name">Your name *</label>
+      <input id="name" type="text" required autocomplete="name">
+      <label for="business">Business or brand name *</label>
+      <input id="business" type="text" required>
+      <label for="handle">Instagram handle <span class="hint">(e.g. @yourbrand)</span></label>
+      <input id="handle" type="text">
+      <label for="website">Website <span class="hint">(optional)</span></label>
+      <input id="website" type="url" placeholder="https://">
+      <label for="industry">Industry *</label>
+      <select id="industry" required>
+        <option value="">Select one</option>
+        <option>Coaching / consulting</option>
+                <option>Creator / personal brand</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. What you need</legend>
+      <label>Services you want *</label>
+      <div class="checks" id="services">
+        <label><input type="checkbox" value="Content strategy"> Content strategy</label>
+        <label><input type="checkbox" value="Content calendar"> Content calendar</label>
+        <label><input type="checkbox" value="Post creation"> Post & caption creation</label>
+        <label><input type="checkbox" value="Reels scripting"> Reels scripting</label>
+        <label><input type="checkbox" value="Community management"> Community management</label>
+        <label><input type="checkbox" value="Analytics reporting"> Analytics reporting</label>
+        <label><input type="checkbox" value="Paid ads"> Paid ads management</label>
+        <label><input type="checkbox" value="Full management"> Full management</label>
+      </div>
+      <label for="platforms">Platforms you're active on *</label>
+      <input id="platforms" type="text" placeholder="Instagram, TikTok, LinkedIn...">
+      <label for="frequency">How often do you want to post?</label>
+      <select id="frequency">
+        <option value="">Select one</option>
+        <option>3 times a week or less</option>
+        <option>4 to 5 times a week</option>
+        <option>Daily</option>
+        <option>Not sure, advise me</option>
+      </select>
+      <label for="goal">Main goal *</label>
+      <select id="goal" required>
+        <option value="">Select one</option>
+        <option>Grow followers</option>
+        <option>Generate leads or sales</option>
+        <option>Build brand awareness</option>
+        <option>Boost engagement</option>
+        <option>Launch something new</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your audience and situation</legend>
+      <label for="audience">Who is your ideal customer? *</label>
+      <textarea id="audience" placeholder="Age, location, interests, pain points"></textarea>
+      <label for="current">Current social media status</label>
+      <textarea id="current" placeholder="How many followers? What's working? What isn't?"></textarea>
+      <label for="budget">Monthly budget for social media management *</label>
+      <select id="budget" required>
+        <option value="">Select one</option>
+        <option>Under $300</option>
+        <option>$300 to $700</option>
+        <option>$700 to $1,500</option>
+        <option>$1,500 or more</option>
+        <option>Prefer to discuss</option>
+      </select>
+      <label for="start">When do you want to start?</label>
+      <select id="start">
+        <option value="">Select one</option>
+        <option>This week</option>
+        <option>Within 2 weeks</option>
+        <option>This month</option>
+        <option>Just exploring</option>
+      </select>
+      <label for="notes">Anything else I should know?</label>
+      <textarea id="notes"></textarea>
+    </fieldset>
+
+    <p class="error" id="error">Please fill in the fields marked with *.</p>
+    <button type="submit">Send my application</button>
+    <p class="note">This opens your email app with your answers filled in. Just press Send.</p>
+  </form>
+</div>
+
+<script>
+  // Replace with your own email address before publishing
+  const CONTACT_EMAIL = "aims200331@gmail.com";
+
+  const form = document.getElementById("onboard");
+  const err = document.getElementById("error");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const services = [...document.querySelectorAll("#services input:checked")].map(c => c.value);
+
+    const required = [v("name"), v("business"), v("industry"), v("platforms"), v("goal"), v("audience"), v("budget")];
+    if (required.some(x => !x) || services.length === 0) {
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+
+    const body = [
+      "NAME: " + v("name"),
+      "BUSINESS: " + v("business"),
+      "INSTAGRAM: " + v("handle"),
+      "WEBSITE: " + v("website"),
+      "INDUSTRY: " + v("industry"),
+      "",
+      "SERVICES: " + services.join(", "),
+      "PLATFORMS: " + v("platforms"),
+      "POSTING FREQUENCY: " + v("frequency"),
+      "MAIN GOAL: " + v("goal"),
+      "",
+      "IDEAL AUDIENCE: " + v("audience"),
+      "CURRENT STATUS: " + v("current"),
+      "BUDGET: " + v("budget"),
+      "START: " + v("start"),
+      "NOTES: " + v("notes")
+    ].join("\n");
+
+    const subject = "New client application: " + v("business");
+    window.location.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
